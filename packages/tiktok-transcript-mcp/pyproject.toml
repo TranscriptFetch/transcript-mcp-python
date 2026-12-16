@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tiktok-transcript-mcp"
+version = "0.1.0"
+description = "TikTok transcript MCP server for Claude, Cursor and ChatGPT: TikTok video transcripts with timestamps, AI transcription when a video has no captions, TikTok search and profiles. Also YouTube and Instagram. By TranscriptFetch."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "TranscriptFetch", email = "support@transcriptfetch.com" }]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "claude", "cursor", "chatgpt", "tiktok", "tiktok-transcript", "tiktok-captions", "tiktok-mcp", "transcript", "transcription", "speech-to-text", "ai-agents", "transcriptfetch"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["mcp>=1.9,<2", "httpx>=0.27"]
+
+[project.urls]
+Homepage = "https://transcriptfetch.com/tiktok-mcp-server?utm_source=pypi&utm_medium=mcp&utm_campaign=tiktok-transcript-mcp"
+Documentation = "https://transcriptfetch.com/docs/mcp?utm_source=pypi&utm_medium=mcp&utm_campaign=tiktok-transcript-mcp"
+Pricing = "https://transcriptfetch.com/pricing?utm_source=pypi&utm_medium=mcp&utm_campaign=tiktok-transcript-mcp"
+Source = "https://github.com/TranscriptFetch/transcript-mcp-python"
+Issues = "https://github.com/TranscriptFetch/transcript-mcp-python/issues"
+
+[project.scripts]
+tiktok-transcript-mcp = "tiktok_transcript_mcp:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tiktok_transcript_mcp"]

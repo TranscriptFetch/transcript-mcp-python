@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "youtube-transcripts-mcp"
+version = "0.1.0"
+description = "YouTube transcripts MCP server for Claude, Cursor and ChatGPT: transcripts of any YouTube video, channel or playlist with timestamps, AI transcription when captions are missing, YouTube search. Works from cloud servers. Also TikTok and Instagram. By TranscriptFetch."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "TranscriptFetch", email = "support@transcriptfetch.com" }]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "claude", "cursor", "chatgpt", "youtube", "youtube-transcript", "youtube-transcripts", "youtube-captions", "youtube-mcp", "youtube-transcript-api", "transcript", "transcription", "speech-to-text", "ai-agents", "transcriptfetch"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["mcp>=1.9,<2", "httpx>=0.27"]
+
+[project.urls]
+Homepage = "https://transcriptfetch.com/youtube-mcp-server?utm_source=pypi&utm_medium=mcp&utm_campaign=youtube-transcripts-mcp"
+Documentation = "https://transcriptfetch.com/docs/mcp?utm_source=pypi&utm_medium=mcp&utm_campaign=youtube-transcripts-mcp"
+Pricing = "https://transcriptfetch.com/pricing?utm_source=pypi&utm_medium=mcp&utm_campaign=youtube-transcripts-mcp"
+Source = "https://github.com/TranscriptFetch/transcript-mcp-python"
+Issues = "https://github.com/TranscriptFetch/transcript-mcp-python/issues"
+
+[project.scripts]
+youtube-transcripts-mcp = "youtube_transcripts_mcp:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/youtube_transcripts_mcp"]

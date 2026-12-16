@@ -1,0 +1,61 @@
+# Publishes the three packages to PyPI with trusted publishing
+# (https://docs.pypi.org/trusted-publishers/): no tokens. Each package has its
+# own GitHub environment, and PyPI trusts this workflow in that environment for
+# that project only. Release by pushing a tag: git tag v0.1.0 && git push --tags
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/sync.py --check
+      - name: Build each package
+        run: |
+          python -m pip install build
+          for p in packages/*/; do python -m build "$p" --outdir "dist/$(basename "$p")"; done
+      - name: Smoke test the wheels
+        run: |
+          python -m pip install dist/*/*.whl
+          python scripts/smoke.py tiktok-transcript-mcp instagram-transcript-mcp youtube-transcripts-mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: tiktok-transcript-mcp
+            environment: pypi-tiktok
+          - package: instagram-transcript-mcp
+            environment: pypi-instagram
+          - package: youtube-transcripts-mcp
+            environment: pypi-youtube
+    environment:
+      name: ${{ matrix.environment }}
+      url: https://pypi.org/project/${{ matrix.package }}/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/${{ matrix.package }}/
