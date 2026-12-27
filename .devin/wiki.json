@@ -1,0 +1,38 @@
+{
+  "repo_notes": [
+    {
+      "content": "TranscriptFetch is one transcript API for YouTube, TikTok and Instagram, from one video to whole channels. This repository holds three MCP servers published on PyPI: tiktok-transcript-mcp, instagram-transcript-mcp and youtube-transcripts-mcp. They share one core and call the TranscriptFetch API with the user's key.",
+      "author": "TranscriptFetch"
+    },
+    {
+      "content": "Describe what it returns and how to use it. The repository calls the TranscriptFetch API and holds no extraction code, so do not describe how transcripts are obtained, and do not use words such as bypass, circumvent or scraping about the service. It is independent and does not use the official YouTube API.",
+      "author": "TranscriptFetch"
+    },
+    {
+      "content": "Pricing facts: 1 credit for a captioned video or a page of a listing, failed fetches are free, a new account gets 50 free credits once, and AI transcription of a video without captions is 1 credit per started 5 minutes, charged only when it is delivered. Link https://transcriptfetch.com/pricing for plans.",
+      "author": "TranscriptFetch"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "The three packages, what each one is for, and how to run them with uvx."
+    },
+    {
+      "title": "Connect a client",
+      "purpose": "The API key and the client configuration for each package."
+    },
+    {
+      "title": "Tools",
+      "purpose": "The tools the servers offer, their inputs and what they return."
+    },
+    {
+      "title": "Credits and videos without captions",
+      "purpose": "What a call costs, what is free, and what happens when a video has no captions."
+    },
+    {
+      "title": "Repository layout and releases",
+      "purpose": "The shared core, how the packages are generated from it, and how a release is made."
+    }
+  ]
+}
